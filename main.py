@@ -1,6 +1,7 @@
 import time
 import sys
 import argparse
+import os
 from intersection import TrafficIntersection, PHASE_NS
 from controller import TrafficController
 
@@ -11,11 +12,11 @@ COLOR_RED = 'RED    🔴'
 
 def render_dashboard(intersection: TrafficIntersection, decision_log: str):
     """Renders the dashboard using a buffer to prevent flickering."""
+    # Clear screen natively
+    os.system('cls' if os.name == 'nt' else 'clear')
+    
     # Build buffer
     buffer = []
-    
-    # ANSI escape to move cursor home and clear below cursor
-    buffer.append('\033[H\033[J')
     
     ns_color = COLOR_RED
     ew_color = COLOR_RED
